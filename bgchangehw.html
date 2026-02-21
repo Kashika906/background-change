@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pastel Color Party</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Poppins", sans-serif;
+            transition: background 0.8s ease;
+            background: #ffd6e8;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255,255,255,0.6);
+            padding: 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #444;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: #ffffff;
+            color: #555;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .color-name {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🎨 Pastel Background Changer</h1>
+        <button onclick="changeColor()">Change Color ✨</button>
+        <div class="color-name" id="colorText"></div>
+    </div>
+
+<script>
+
+const pastelColors = [
+    "#FFD6E8", "#FFE5EC", "#FFC8DD", "#FFAFCC",
+    "#BDE0FE", "#A2D2FF", "#CDB4DB", "#F1C0E8",
+    "#E0BBE4", "#D5AAFF", "#B8C0FF", "#C8E7FF",
+    "#D8F3DC", "#B7E4C7", "#FFE066", "#FFF1B6",
+    "#FDE2E4", "#E2F0CB", "#D0F4DE", "#FAD2E1",
+    "#C3FBD8", "#F6DFEB"
+];
+
+function changeColor() {
+    const randomIndex = Math.floor(Math.random() * pastelColors.length);
+    const selectedColor = pastelColors[randomIndex];
+
+    document.body.style.background = selectedColor;
+    document.getElementById("colorText").innerText =
+        "Current Color: " + selectedColor;
+}
+
+</script>
+
+</body>
+</html>
